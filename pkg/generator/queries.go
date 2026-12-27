@@ -117,24 +117,7 @@ func (g *Generator) writeQuerySignature(
 	definitionsMap map[string]*ast.Definition,
 ) {
 	fmt.Fprintf(g.writer, "// tag::method-signature-%s[]\n", field.Name)
-	fmt.Fprintf(g.writer, ".query: %s\n", field.Name)
-	fmt.Fprintln(g.writer, "[source, kotlin]")
-	fmt.Fprintln(g.writer, "----")
-	fmt.Fprintf(g.writer, "%s(\n", field.Name)
-
-	for i, arg := range field.Arguments {
-		argType := parser.ProcessTypeNameForSignature(arg.Type.String(), definitionsMap)
-		fmt.Fprintf(g.writer, "  %s: %s%s", arg.Name, argType, formatDefaultValue(arg.DefaultValue))
-		if i < len(field.Arguments)-1 {
-			fmt.Fprint(g.writer, " ,")
-		}
-		fmt.Fprintf(g.writer, " <%d> \n", i+1)
-	}
-
-	fmt.Fprintf(g.writer, "): %s <%d>\n",
-		parser.ProcessTypeNameForSignature(field.Type.String(), definitionsMap),
-		len(field.Arguments)+1)
-	fmt.Fprintln(g.writer, "----")
+	fmt.Fprintln(g.writer, operationSignature("Query", field, definitionsMap))
 	fmt.Fprintf(g.writer, "// end::method-signature-%s[]\n", field.Name)
 	fmt.Fprintln(g.writer)
 }

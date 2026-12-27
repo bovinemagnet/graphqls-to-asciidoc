@@ -63,13 +63,14 @@ pagination for large result sets.
 
 // tag::method-signature-tweets[]
 .query: tweets
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 tweets(
-  limit: Int = 20 , <1> 
-  offset: Int = 0 , <2> 
-  minScore: Float = 0.0 <3> 
-): [Tweet!]! <4>
+  limit: Int = 20, # <1>
+  offset: Int = 0, # <2>
+  minScore: Float = 0.0 # <3>
+): [Tweet!]! # <4>
 ----
 // end::method-signature-tweets[]
 

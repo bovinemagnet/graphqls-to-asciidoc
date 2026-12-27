@@ -148,24 +148,7 @@ func writeSubscriptionSignature(
 	definitionsMap map[string]*ast.Definition,
 ) {
 	fmt.Fprintf(b, "// tag::subscription-signature-%s[]\n", f.Name)
-	fmt.Fprintf(b, ".subscription: %s\n", f.Name)
-	fmt.Fprintln(b, "[source, kotlin]")
-	fmt.Fprintln(b, "----")
-	fmt.Fprintf(b, "%s(\n", f.Name)
-
-	for i, arg := range f.Arguments {
-		argType := parser.ProcessTypeNameForSignature(arg.Type.String(), definitionsMap)
-		fmt.Fprintf(b, "  %s: %s%s", arg.Name, argType, formatDefaultValue(arg.DefaultValue))
-		if i < len(f.Arguments)-1 {
-			fmt.Fprint(b, " ,")
-		}
-		fmt.Fprintf(b, " <%d> \n", i+1)
-	}
-
-	fmt.Fprintf(b, "): %s <%d>\n",
-		parser.ProcessTypeNameForSignature(f.Type.String(), definitionsMap),
-		len(f.Arguments)+1)
-	fmt.Fprintln(b, "----")
+	fmt.Fprintln(b, operationSignature("Subscription", f, definitionsMap))
 	fmt.Fprintf(b, "// end::subscription-signature-%s[]\n", f.Name)
 	fmt.Fprintln(b)
 }

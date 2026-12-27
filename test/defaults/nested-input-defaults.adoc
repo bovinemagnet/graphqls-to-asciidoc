@@ -49,11 +49,12 @@ Find records using a filter that itself carries nested defaults.
 
 // tag::method-signature-findRecords[]
 .query: findRecords
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 findRecords(
-  filter: FilterInput = {status:PUBLISHED,page:{size:10,offset:0}} <1> 
-): [Record!]! <2>
+  filter: FilterInput = {status:PUBLISHED,page:{size:10,offset:0}} # <1>
+): [Record!]! # <2>
 ----
 // end::method-signature-findRecords[]
 

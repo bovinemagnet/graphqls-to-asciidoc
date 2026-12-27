@@ -49,10 +49,10 @@ A list field annotated with @paginate to show it applied in practice.
 
 // tag::method-signature-articles[]
 .query: articles
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
-articles(
-): [Article!]! <1>
+articles: [Article!]! # <1>
 ----
 // end::method-signature-articles[]
 

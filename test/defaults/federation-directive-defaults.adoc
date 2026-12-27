@@ -49,12 +49,13 @@ Look up a product by id with a list-default filter.
 
 // tag::method-signature-product[]
 .query: product
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 product(
-  id: ID! , <1> 
-  status: ProductStatus = ACTIVE <2> 
-): Product <3>
+  id: ID!, # <1>
+  status: ProductStatus = ACTIVE # <2>
+): Product # <3>
 ----
 // end::method-signature-product[]
 

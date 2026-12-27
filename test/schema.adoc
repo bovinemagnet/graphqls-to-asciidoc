@@ -89,12 +89,13 @@ Retrieve featured tweets with changelog tracking.
 
 // tag::method-signature-FeaturedTweets[]
 .query: FeaturedTweets
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 FeaturedTweets(
-  limit: Int! = 10 , <1> 
-  category: String <2> 
-): [Tweet] <3>
+  limit: Int! = 10, # <1>
+  category: String # <2>
+): [Tweet] # <3>
 ----
 // end::method-signature-FeaturedTweets[]
 
@@ -140,11 +141,12 @@ Get a list of users
 
 // tag::method-signature-Notifications[]
 .query: Notifications
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 Notifications(
-  limit: Int <1> 
-): [Notification] <2>
+  limit: Int # <1>
+): [Notification] # <2>
 ----
 // end::method-signature-Notifications[]
 
@@ -181,10 +183,10 @@ Get meta information about the list of notifications
 
 // tag::method-signature-NotificationsMeta[]
 .query: NotificationsMeta
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
-NotificationsMeta(
-): Meta <1>
+NotificationsMeta: Meta # <1>
 ----
 // end::method-signature-NotificationsMeta[]
 
@@ -220,11 +222,12 @@ For bulk operations, see <<get-tweets>>.
 
 // tag::method-signature-Tweet[]
 .query: Tweet
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 Tweet(
-  id: ID! <1> 
-): Tweet <2>
+  id: ID! # <1>
+): Tweet # <2>
 ----
 // end::method-signature-Tweet[]
 
@@ -262,11 +265,12 @@ Get a tweet's sentiment by its ID
 
 // tag::method-signature-TweetSentiment[]
 .query: TweetSentiment
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetSentiment(
-  id: ID! <1> 
-): Sentiment <2>
+  id: ID! # <1>
+): Sentiment # <2>
 ----
 // end::method-signature-TweetSentiment[]
 
@@ -303,11 +307,12 @@ TweetSentiment(
 
 // tag::method-signature-TweetSentiments1[]
 .query: TweetSentiments1
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetSentiments1(
-  id: [ID] <1> 
-): [Sentiment] <2>
+  id: [ID] # <1>
+): [Sentiment] # <2>
 ----
 // end::method-signature-TweetSentiments1[]
 
@@ -344,11 +349,12 @@ TweetSentiments1(
 
 // tag::method-signature-TweetSentiments2[]
 .query: TweetSentiments2
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetSentiments2(
-  id: [ID!] <1> 
-): [Sentiment] <2>
+  id: [ID!] # <1>
+): [Sentiment] # <2>
 ----
 // end::method-signature-TweetSentiments2[]
 
@@ -385,11 +391,12 @@ TweetSentiments2(
 
 // tag::method-signature-TweetSentiments3[]
 .query: TweetSentiments3
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetSentiments3(
-  id: [ID]! <1> 
-): [Sentiment] <2>
+  id: [ID]! # <1>
+): [Sentiment] # <2>
 ----
 // end::method-signature-TweetSentiments3[]
 
@@ -426,11 +433,12 @@ TweetSentiments3(
 
 // tag::method-signature-TweetSentiments4[]
 .query: TweetSentiments4
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetSentiments4(
-  id: [ID!]! <1> 
-): [Sentiment] <2>
+  id: [ID!]! # <1>
+): [Sentiment] # <2>
 ----
 // end::method-signature-TweetSentiments4[]
 
@@ -473,14 +481,15 @@ Get a list of tweets, remember that it is `2024-01-08` for testing dates in the 
 
 // tag::method-signature-Tweets[]
 .query: Tweets
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 Tweets(
-  limit: Int! , <1> 
-  skip: Int , <2> 
-  sort_field: String , <3> 
-  sort_order: String <4> 
-): [Tweet] <5>
+  limit: Int!, # <1>
+  skip: Int, # <2>
+  sort_field: String, # <3>
+  sort_order: String # <4>
+): [Tweet] # <5>
 ----
 // end::method-signature-Tweets[]
 
@@ -535,14 +544,15 @@ Get a list of tweets, remember that it is `2024-01-08` for testing dates in the 
 
 // tag::method-signature-TweetsFour[]
 .query: TweetsFour
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetsFour(
-  limit: Int! , <1> 
-  skip: Int , <2> 
-  sort_field: String , <3> 
-  sort_order: String <4> 
-): [Tweet] <5>
+  limit: Int!, # <1>
+  skip: Int, # <2>
+  sort_field: String, # <3>
+  sort_order: String # <4>
+): [Tweet] # <5>
 ----
 // end::method-signature-TweetsFour[]
 
@@ -590,10 +600,10 @@ This provides pagination and sorting metadata for <<get-tweets,the Tweets query>
 
 // tag::method-signature-TweetsMeta[]
 .query: TweetsMeta
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
-TweetsMeta(
-): Meta <1>
+TweetsMeta: Meta # <1>
 ----
 // end::method-signature-TweetsMeta[]
 
@@ -629,14 +639,15 @@ Get a list of tweets, remember that it is `2024-01-08` for testing dates in the 
 
 // tag::method-signature-TweetsThree[]
 .query: TweetsThree
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetsThree(
-  limit: Int! , <1> 
-  skip: Int , <2> 
-  sort_field: String , <3> 
-  sort_order: String <4> 
-): [Tweet] <5>
+  limit: Int!, # <1>
+  skip: Int, # <2>
+  sort_field: String, # <3>
+  sort_order: String # <4>
+): [Tweet] # <5>
 ----
 // end::method-signature-TweetsThree[]
 
@@ -681,14 +692,15 @@ Get a list of tweets, remember that it is `2024-01-08` for testing dates in the 
 
 // tag::method-signature-TweetsTwo[]
 .query: TweetsTwo
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 TweetsTwo(
-  limit: Int! , <1> 
-  skip: Int , <2> 
-  sort_field: String , <3> 
-  sort_order: String <4> 
-): [Tweet] <5>
+  limit: Int!, # <1>
+  skip: Int, # <2>
+  sort_field: String, # <3>
+  sort_order: String # <4>
+): [Tweet] # <5>
 ----
 // end::method-signature-TweetsTwo[]
 
@@ -733,11 +745,12 @@ Get a user by its ID
 
 // tag::method-signature-User[]
 .query: User
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 User(
-  id: ID! <1> 
-): User <2>
+  id: ID! # <1>
+): User # <2>
 ----
 // end::method-signature-User[]
 
@@ -789,10 +802,10 @@ Changing these settings affects all API operations.
 
 // tag::method-signature-getConfig[]
 .query: getConfig
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
-getConfig(
-): String <1>
+getConfig: String # <1>
 ----
 // end::method-signature-getConfig[]
 
@@ -854,11 +867,12 @@ This demonstrates all supported callout patterns in code blocks.
 
 // tag::method-signature-multiCalloutExample[]
 .query: multiCalloutExample
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 multiCalloutExample(
-  ids: [ID!]! <1> 
-): [Sentiment] <2>
+  ids: [ID!]! # <1>
+): [Sentiment] # <2>
 ----
 // end::method-signature-multiCalloutExample[]
 
@@ -913,14 +927,15 @@ For more advanced queries, see <<advanced-search>>.
 
 // tag::method-signature-searchTweets[]
 .query: searchTweets
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 searchTweets(
-  query: String! , <1> 
-  limit: Int = 20 , <2> 
-  offset: Int = 0 , <3> 
-  sortBy: String <4> 
-): [Tweet] <5>
+  query: String!, # <1>
+  limit: Int = 20, # <2>
+  offset: Int = 0, # <3>
+  sortBy: String # <4>
+): [Tweet] # <5>
 ----
 // end::method-signature-searchTweets[]
 
@@ -965,11 +980,12 @@ Create a new message example.
 
 // tag::method-signature-createMessage[]
 .mutation: createMessage
-[source, kotlin]
+// language=graphql prefix="type Mutation {" suffix="}"
+[source, graphql]
 ----
 createMessage(
-  input: MessageInput <1> 
-): Message <2>
+  input: MessageInput # <1>
+): Message # <2>
 ----
 // end::method-signature-createMessage[]
 
@@ -1028,11 +1044,12 @@ def create_tweet(body: str) -> Tweet:
 
 // tag::method-signature-createTweet[]
 .mutation: createTweet
-[source, kotlin]
+// language=graphql prefix="type Mutation {" suffix="}"
+[source, graphql]
 ----
 createTweet(
-  body: String <1> 
-): Tweet <2>
+  body: String # <1>
+): Tweet # <2>
 ----
 // end::method-signature-createTweet[]
 
@@ -1067,11 +1084,12 @@ Delete a tweet
 
 // tag::method-signature-deleteTweet[]
 .mutation: deleteTweet
-[source, kotlin]
+// language=graphql prefix="type Mutation {" suffix="}"
+[source, graphql]
 ----
 deleteTweet(
-  id: ID! <1> 
-): Tweet <2>
+  id: ID! # <1>
+): Tweet # <2>
 ----
 // end::method-signature-deleteTweet[]
 
@@ -1106,11 +1124,12 @@ Mark a tweet as read
 
 // tag::method-signature-markTweetRead[]
 .mutation: markTweetRead
-[source, kotlin]
+// language=graphql prefix="type Mutation {" suffix="}"
+[source, graphql]
 ----
 markTweetRead(
-  id: ID! <1> 
-): Boolean <2>
+  id: ID! # <1>
+): Boolean # <2>
 ----
 // end::method-signature-markTweetRead[]
 
