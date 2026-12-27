@@ -49,13 +49,14 @@ Look up a person by given name and optional explicit-null middle name.
 
 // tag::method-signature-findPerson[]
 .query: findPerson
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 findPerson(
-  givenName: String! , <1> 
-  middleName: String = null , <2> 
-  familyName: String! <3> 
-): Person <4>
+  givenName: String!, # <1>
+  middleName: String = null, # <2>
+  familyName: String! # <3>
+): Person # <4>
 ----
 // end::method-signature-findPerson[]
 

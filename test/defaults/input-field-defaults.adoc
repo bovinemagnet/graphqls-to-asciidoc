@@ -53,12 +53,13 @@ Update a user using an input type whose fields carry defaults.
 
 // tag::method-signature-updateUser[]
 .mutation: updateUser
-[source, kotlin]
+// language=graphql prefix="type Mutation {" suffix="}"
+[source, graphql]
 ----
 updateUser(
-  id: ID! , <1> 
-  input: UpdateUserInput! <2> 
-): User <3>
+  id: ID!, # <1>
+  input: UpdateUserInput! # <2>
+): User # <3>
 ----
 // end::method-signature-updateUser[]
 

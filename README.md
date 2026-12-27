@@ -18,6 +18,7 @@ A powerful CLI tool that converts GraphQL schema files (.graphqls) to comprehens
 - **Code Blocks**: Markdown-style ````lang` blocks converted to AsciiDoc `[source,lang]` format
 - **Table Conversion**: Markdown tables automatically converted to AsciiDoc format with proper headers
 - **AsciiDoc Pass-through**: Existing AsciiDoc tables preserved unchanged for maximum flexibility
+- **GraphQL signatures**: Query, mutation and subscription source blocks include IntelliJ language injection comments with the matching root type.
 - **Default Values**: Argument and input-field default values rendered in signatures, argument lists, and input tables — including scalar, enum, list, null, and nested-object defaults
 - **Deprecated Directives**: Automatic formatting of `@deprecated` annotations
 

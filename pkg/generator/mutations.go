@@ -122,24 +122,7 @@ func (g *Generator) collectMutationInfos(definitionsMap map[string]*ast.Definiti
 
 // getMethodSignatureBlock builds the method signature block for a mutation
 func (g *Generator) getMethodSignatureBlock(f *ast.FieldDefinition, definitionsMap map[string]*ast.Definition) string {
-	var b strings.Builder
-	fmt.Fprintf(&b, ".mutation: %s\n", f.Name)
-	fmt.Fprintln(&b, "[source, kotlin]")
-	fmt.Fprintln(&b, "----")
-	fmt.Fprintf(&b, "%s(\n", f.Name)
-	for i, arg := range f.Arguments {
-		typeName := parser.ProcessTypeNameForSignature(arg.Type.String(), definitionsMap)
-		fmt.Fprintf(&b, "  %s: %s%s", arg.Name, typeName, formatDefaultValue(arg.DefaultValue))
-		if i < len(f.Arguments)-1 {
-			fmt.Fprint(&b, " ,")
-		}
-		fmt.Fprintf(&b, " <%d> \n", i+1)
-	}
-	fmt.Fprintf(&b, "): %s <%d>\n",
-		parser.ProcessTypeNameForSignature(f.Type.String(), definitionsMap),
-		len(f.Arguments)+1)
-	fmt.Fprint(&b, "----")
-	return b.String()
+	return operationSignature("Mutation", f, definitionsMap)
 }
 
 // getArgumentsBlock builds the arguments list for a mutation

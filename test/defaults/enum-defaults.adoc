@@ -49,11 +49,12 @@ List items with an enum-default sort argument.
 
 // tag::method-signature-listItems[]
 .query: listItems
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 listItems(
-  sort: SortOrder = ASC <1> 
-): [Item!]! <2>
+  sort: SortOrder = ASC # <1>
+): [Item!]! # <2>
 ----
 // end::method-signature-listItems[]
 

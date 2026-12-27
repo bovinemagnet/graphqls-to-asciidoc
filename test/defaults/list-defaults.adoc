@@ -49,13 +49,14 @@ Search articles with list-typed default arguments.
 
 // tag::method-signature-searchArticles[]
 .query: searchArticles
-[source, kotlin]
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
 ----
 searchArticles(
-  tags: [String!] = ["draft","preview"] , <1> 
-  scores: [Int] = [1,null,3] , <2> 
-  selected: [ID!] = [] <3> 
-): [Article!]! <4>
+  tags: [String!] = ["draft","preview"], # <1>
+  scores: [Int] = [1,null,3], # <2>
+  selected: [ID!] = [] # <3>
+): [Article!]! # <4>
 ----
 // end::method-signature-searchArticles[]
 

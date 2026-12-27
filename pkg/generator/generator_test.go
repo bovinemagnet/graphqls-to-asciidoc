@@ -361,9 +361,9 @@ func TestGenerateQueryFieldWithArguments(t *testing.T) {
 	expectedContent := []string{
 		"searchUsers",
 		"Search for users",
-		"query: String! , <1>",
-		"limit: Int <2>",
-		"): [User] <3>",
+		"query: String!, # <1>",
+		"limit: Int # <2>",
+		"): [User] # <3>",
 		".Arguments",
 		"`query : String!`",
 		"`limit : Int`",
@@ -1008,12 +1008,12 @@ func TestGetMethodSignatureBlock(t *testing.T) {
 
 	expectedContent := []string{
 		".mutation: testMutation",
-		"[source, kotlin]",
+		"[source, graphql]",
 		"----",
 		"testMutation(",
-		"  input: UserInput! , <1>",
-		"  optional: String <2>",
-		"): User <3>",
+		"  input: UserInput!, # <1>",
+		"  optional: String # <2>",
+		"): User # <3>",
 		"----",
 	}
 
@@ -2087,5 +2087,42 @@ func TestPrintHeaderStillNamesTheSchemaFile(t *testing.T) {
 	}
 	if !strings.Contains(got, "schema file `test/schema.graphql`") {
 		t.Errorf("expected the notice to name the schema file, got:\n%s", got)
+	}
+}
+
+func TestOperationLanguageInjection(t *testing.T) {
+	var out bytes.Buffer
+	cfg := config.NewConfig()
+	cfg.IncludeSubscriptions = true
+	if err := New(cfg, parseTestSchema(t, catalogueSharedSDL), &out).Generate(); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`.query: user
+// language=graphql prefix="type Query {" suffix="}"
+[source, graphql]
+----
+user(
+  id: ID! # <1>
+): User # <2>
+----`,
+		`.mutation: addUser
+// language=graphql prefix="type Mutation {" suffix="}"
+[source, graphql]
+----
+addUser(
+  name: String! # <1>
+): User # <2>
+----`,
+		`.subscription: userChanged
+// language=graphql prefix="type Subscription {" suffix="}"
+[source, graphql]
+----
+userChanged: User # <1>
+----`,
+	} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("missing GraphQL signature:\n%s", want)
+		}
 	}
 }
